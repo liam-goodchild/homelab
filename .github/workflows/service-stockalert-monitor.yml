@@ -113,7 +113,7 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_PLATFORM_SUBSCRIPTION_ID }}
       - name: Fetch Kubeconfig
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/keyvault-secrets@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/keyvault-secrets@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           keyvault_name: kv-platform-prd-uks-02
           login: "false"

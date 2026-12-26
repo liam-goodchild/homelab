@@ -14,7 +14,7 @@ spec:
       helm:
         valueFiles:
           - $values/kubernetes/infrastructure/monitoring/values.yaml
-    - repoURL: https://github.com/skyhaven-ltd/infra-homelab-config.git
+    - repoURL: https://github.com/liam-goodchild/homelab.git
       targetRevision: main
       ref: values
   destination:

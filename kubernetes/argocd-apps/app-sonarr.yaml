@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/skyhaven-ltd/infra-homelab-config.git
+    repoURL: https://github.com/liam-goodchild/homelab.git
     targetRevision: main
     path: kubernetes/apps/sonarr
   destination:
