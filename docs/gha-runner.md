@@ -82,7 +82,7 @@ its plays are inert under the default inventory.
 #    needed on the FIRST run — the runner persists its own credentials after
 #    that, so nothing long-lived is ever stored on the container.
 GHA_RUNNER_TOKEN="$(gh api --method POST \
-  repos/skyhaven-ltd/infra-homelab-config/actions/runners/registration-token \
+  repos/liam-goodchild/homelab/actions/runners/registration-token \
   --jq .token)" make runner-configure
 ```
 
@@ -93,7 +93,7 @@ correction.
 Confirm it appeared:
 
 ```bash
-gh api repos/skyhaven-ltd/infra-homelab-config/actions/runners \
+gh api repos/liam-goodchild/homelab/actions/runners \
   --jq '.runners[] | "\(.name) \(.status) \(.labels | map(.name) | join(","))"'
 ```
 
@@ -119,7 +119,7 @@ the vault under it:
     subscription-id: ${{ vars.AZURE_PLATFORM_SUBSCRIPTION_ID }}
 
 - name: Fetch secrets from Key Vault
-  uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/keyvault-secrets@6cfa143b42ff464e4101d69c09945db9fac369e5
+  uses: liam-goodchild/pipeline-templates/actions/keyvault-secrets@38aba49e98bf9eb977884901151efe5ba5073573
   with:
     keyvault_name: kv-platform-prd-uks-02
     login: "false"        # the job already logged in above
@@ -139,7 +139,7 @@ Two things this pattern costs, both one-time:
   is installed by the `gha_runner` Ansible role, so the dependency is in Git, not
   a hand-built image.
 - **The federated identity needs read access to the vault.** The
-  `homelab` environment's federated credential (`fc-infra-homelab-config-homelab`)
+  `homelab` environment's federated credential (`fc-homelab-homelab`)
   must hold **Key Vault Secrets User** on `kv-platform-prd-uks-02`. That role is
   assigned in `infra-landingzone-platform` alongside the vault, not here. It is
   strictly read-only and scoped to this one vault.

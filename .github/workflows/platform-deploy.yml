@@ -62,12 +62,13 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_PLATFORM_SUBSCRIPTION_ID }}
       - name: Ensure State Container
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/ensure-tfstate-container@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/ensure-tfstate-container@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           storage_account_name: stplatformprduks02
+          container_name: infra-homelab-config
           login: "false"
       - name: Fetch Proxmox Credential
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/keyvault-secrets@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/keyvault-secrets@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           keyvault_name: kv-platform-prd-uks-02
           login: "false"
@@ -75,15 +76,16 @@ jobs:
             TF_VAR_proxmox_api_token=homelab-proxmox-api-token
             TF_VAR_proxmox_ssh_private_key=homelab-proxmox-ssh-private-key
       - name: Terraform Init
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/terraform-backend-init@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/terraform-backend-init@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           environment: prd
+          container_name: infra-homelab-config
           working_directory: terraform/${{ matrix.root }}
           state_key: ${{ matrix.state_key }}
           platform_subscription_id: ${{ vars.AZURE_PLATFORM_SUBSCRIPTION_ID }}
       - name: Release Abandoned Runner State Lock
         env:
-          CONTAINER_NAME: ${{ github.event.repository.name }}
+          CONTAINER_NAME: infra-homelab-config
           ROOT: ${{ matrix.root }}
           STATE_KEY: ${{ matrix.state_key }}
           STORAGE_ACCOUNT_NAME: stplatformprduks02
@@ -219,12 +221,13 @@ jobs:
           set -euo pipefail
           printf '%s\n' "TF_DATA_DIR=${RUNNER_TEMP}/terraform-data/tailscale" >> "${GITHUB_ENV}"
       - name: Ensure State Container
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/ensure-tfstate-container@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/ensure-tfstate-container@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           storage_account_name: stplatformprduks02
+          container_name: infra-homelab-config
           login: "false"
       - name: Fetch Deployment Secrets
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/keyvault-secrets@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/keyvault-secrets@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           keyvault_name: kv-platform-prd-uks-02
           login: "false"
@@ -292,9 +295,10 @@ jobs:
             exit 1
           fi
       - name: Initialize Tailscale Terraform
-        uses: skyhaven-ltd/pipeline-engineering-github-actions/actions/terraform-backend-init@6cfa143b42ff464e4101d69c09945db9fac369e5
+        uses: liam-goodchild/pipeline-templates/actions/terraform-backend-init@38aba49e98bf9eb977884901151efe5ba5073573
         with:
           environment: prd
+          container_name: infra-homelab-config
           working_directory: terraform/tailscale
           state_key: tailscale.tfstate
           platform_subscription_id: ${{ vars.AZURE_PLATFORM_SUBSCRIPTION_ID }}

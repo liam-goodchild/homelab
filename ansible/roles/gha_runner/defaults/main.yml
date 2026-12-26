@@ -6,7 +6,7 @@ gha_runner_user: ghrunner
 gha_runner_group: ghrunner
 gha_runner_home: /opt/actions-runner
 
-gha_runner_repo_url: https://github.com/skyhaven-ltd/infra-homelab-config
+gha_runner_repo_url: https://github.com/liam-goodchild/homelab
 gha_runner_labels: homelab
 gha_runner_name: "{{ inventory_hostname }}"
 

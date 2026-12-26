@@ -94,7 +94,7 @@
     fail_msg: >-
       No registration token. Mint a short-lived one and re-run:
       GHA_RUNNER_TOKEN="$(gh api --method POST
-      repos/skyhaven-ltd/infra-homelab-config/actions/runners/registration-token
+      repos/liam-goodchild/homelab/actions/runners/registration-token
       --jq .token)" make runner-configure
   when: not gha_runner_registered.stat.exists
 
