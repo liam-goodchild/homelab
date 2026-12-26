@@ -21,7 +21,7 @@ spec:
       shareProcessNamespace: true
       containers:
         - name: stock-checker
-          image: ghcr.io/skyhaven-ltd/infra-homelab-config/stockalert-monitor:latest
+          image: ghcr.io/liam-goodchild/homelab/stockalert-monitor:latest
           imagePullPolicy: Always
           env:
             - { name: NTFY_SERVER, value: "http://ntfy:80" }
